@@ -401,6 +401,67 @@
     .vm-box .vm-text { font-size: 14px; margin-top: 5px; line-height: 1.5; }
     .vm-box .vm-divider { border: none; border-top: 1px solid rgba(255,255,255,0.2); margin: 14px 0; }
 
+    /* ── INKLUSIF OKU SUB-NAV ── */
+    .oku-sub-btn {
+      background: white;
+      border: 1.5px solid var(--green);
+      color: var(--green-dark);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .oku-sub-btn:hover { background: var(--green-light); }
+    .oku-sub-btn.active { background: var(--green); border-color: var(--green); color: white; }
+
+    /* Tab navigasi OKU — sama seperti tab utama Ismailiah Hub */
+    .oku-tab-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.7);
+      padding: 12px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .oku-tab-btn:hover { color: white; background: rgba(255,255,255,0.08); }
+    .oku-tab-btn.active { color: white; border-bottom-color: #c9a84c; background: rgba(255,255,255,0.1); }
+    .oku-tab-btn span { font-size: 15px; }
+
+    /* Overlay OKU — skrin pilih masuk */
+    #oku-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(160deg, #0a3d20 0%, #1a7a4a 60%, #2ecc71 100%);
+      z-index: 8000; display: flex; align-items: center; justify-content: center;
+      font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+      transition: opacity 0.4s;
+    }
+    #oku-overlay .oku-card-wrap {
+      background: white; border-radius: 16px; padding: 36px 32px 28px;
+      width: 100%; max-width: 440px; box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+      text-align: center; margin: 16px;
+    }
+    .oku-masuk-btn {
+      display: flex; align-items: center; gap: 14px;
+      border: 2px solid var(--border); border-radius: 12px; padding: 16px 18px;
+      cursor: pointer; background: white; font-family: inherit;
+      transition: all 0.2s; width: 100%; margin-bottom: 12px; text-align: left;
+    }
+    .oku-masuk-btn:hover { border-color: var(--green); background: var(--green-light); }
+    .oku-masuk-btn .omb-icon { font-size: 32px; flex-shrink: 0; }
+    .oku-masuk-btn .omb-title { font-weight: 700; font-size: 14px; color: var(--green-dark); }
+    .oku-masuk-btn .omb-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
@@ -469,6 +530,9 @@
   </button>
   <button class="tab-btn" onclick="showPanel('ajk')">
     <span class="tab-icon">👥</span> AJK & Organisasi
+  </button>
+  <button class="tab-btn" id="tab-inklusif" onclick="showPanel('inklusif')">
+    <span class="tab-icon">♿</span> Ismailiah Inklusif
   </button>
   <div style="margin-left:auto;display:flex;align-items:center;padding:0 8px;gap:6px;">
     <span id="hdr-user" style="color:rgba(255,255,255,0.7);font-size:12px;margin-right:4px;"></span>
@@ -2161,6 +2225,747 @@
 
   </div><!-- /panel-ajk -->
 
+  <!-- ════════════════════════════════════════════════════════════
+       PANEL: ISMAILIAH INKLUSIF
+       Akses: AJK (semua boleh tengok) + OKU/Awam (tanpa login AJK)
+       OKU tidak nampak panel-panel Ismailiah Hub lain
+  ════════════════════════════════════════════════════════════ -->
+  <div id="panel-inklusif" class="panel" style="padding:0;margin:-24px -24px 0;">
+
+    <!-- ══ HEADER ISMAILIAH INKLUSIF (sama seperti inklusif.html) ══ -->
+    <div style="background:linear-gradient(135deg,#0f5533 0%,#1a7a4a 100%);">
+
+      <!-- Header Top -->
+      <div style="display:flex;align-items:center;gap:16px;padding:18px 32px 14px;border-bottom:1px solid rgba(255,255,255,0.15);flex-wrap:wrap;">
+        <img src="Inclusive Mosque Community Logo.png" alt="Ismailiah Inklusif" style="height:58px;width:auto;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+        <div>
+          <div style="font-size:20px;font-weight:700;color:white;">Ismailiah Inklusif</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.82);margin-top:2px;">Mukim Kampung Kubang Terap · <em>Bersama, Menuju Masjid Sejahtera</em></div>
+        </div>
+        <div style="margin-left:auto;">
+          <span style="background:#c9a84c;color:white;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;">♿ Mesra OKU</span>
+        </div>
+      </div>
+
+      <!-- Toolbar Aksesibiliti -->
+      <div style="background:rgba(0,0,0,0.18);padding:8px 32px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-size:11px;color:rgba(255,255,255,0.7);margin-right:4px;">⚙️ Aksesibiliti:</span>
+        <button class="a11y-btn" onclick="toggleOkuLargeText()" id="oku-btn-large" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:white;border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;">🔠 Teks Besar</button>
+        <button class="a11y-btn" onclick="toggleOkuContrast()" id="oku-btn-contrast" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:white;border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;">🌑 Kontras Tinggi</button>
+        <button class="a11y-btn" onclick="okubacaSuara()" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:white;border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;">🔊 Baca Suara</button>
+        <button class="a11y-btn" onclick="okuHentiSuara()" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:white;border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;">🔇 Henti Suara</button>
+        <button class="a11y-btn" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:white;border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;">🤟 Panduan BIM</button>
+      </div>
+
+      <!-- Sub-nav Tab -->
+      <div id="oku-subnav" style="display:flex;padding:0 24px;gap:2px;overflow-x:auto;">
+        <button class="oku-tab-btn active" onclick="tunjukOku('utama')"><span>🏠</span> Utama</button>
+        <button class="oku-tab-btn" onclick="tunjukOku('buta')"><span>🦯</span> Buta / Rabun</button>
+        <button class="oku-tab-btn" onclick="tunjukOku('pekak')"><span>🦻</span> Pekak / OHH</button>
+        <button class="oku-tab-btn" onclick="tunjukOku('aktiviti')"><span>📅</span> Aktiviti OKU</button>
+        <button class="oku-tab-btn" onclick="tunjukOku('ibadah')"><span>🕌</span> Panduan Ibadah</button>
+        <button class="oku-tab-btn" onclick="tunjukOku('kemudahan')"><span>♿</span> Kemudahan</button>
+        <button class="oku-tab-btn" onclick="tunjukOku('tracker')"><span>📿</span> Tracker Ibadah</button>
+        <button class="oku-tab-btn" onclick="tunjukOku('aduan')"><span>📢</span> Aduan</button>
+        <button class="oku-tab-btn" onclick="tunjukOku('sukarelawan')"><span>🤝</span> Sukarelawan</button>
+      </div>
+    </div><!-- /header inklusif -->
+
+    <!-- Kandungan panel -->
+    <div style="padding:24px;">
+
+    <!-- ── SUB: UTAMA ── -->
+    <div id="oku-utama" class="oku-sub active">
+
+      <!-- Notis Waktu Solat -->
+      <div style="background:linear-gradient(90deg,#0f5533,#1a7a4a);color:white;border-radius:10px;padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;gap:14px;">
+        <span style="font-size:28px;">🕌</span>
+        <div>
+          <div style="font-size:11px;opacity:0.8;text-transform:uppercase;letter-spacing:1px;">Waktu Solat Semasa</div>
+          <div style="font-weight:700;font-size:16px;margin-top:2px;" id="oku-waktu-semasa">Asar — 4:12 petang</div>
+          <div style="font-size:12px;opacity:0.85;margin-top:2px;">Solat seterusnya: <strong id="oku-waktu-next">Maghrib — 7:28 malam</strong></div>
+        </div>
+        <div style="margin-left:auto;text-align:right;">
+          <div style="font-size:11px;opacity:0.75;">Kubang Terap, Kelantan</div>
+          <div style="font-size:13px;font-weight:700;margin-top:2px;" id="oku-tarikh-hari"></div>
+        </div>
+      </div>
+
+      <!-- Waktu Solat Strip -->
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:20px;">
+        <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center;box-shadow:var(--shadow);">
+          <div style="font-size:18px;">🌅</div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-top:4px;">Subuh</div>
+          <div style="font-size:17px;font-weight:700;color:var(--green-dark);">5:48</div>
+        </div>
+        <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center;box-shadow:var(--shadow);">
+          <div style="font-size:18px;">☀️</div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-top:4px;">Zohor</div>
+          <div style="font-size:17px;font-weight:700;color:var(--green-dark);">1:20</div>
+        </div>
+        <div style="background:var(--green);border:2px solid var(--green-dark);border-radius:10px;padding:12px 6px;text-align:center;box-shadow:var(--shadow);">
+          <div style="font-size:18px;">🌞</div>
+          <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.8);text-transform:uppercase;margin-top:4px;">Asar</div>
+          <div style="font-size:17px;font-weight:700;color:white;">4:12</div>
+          <div style="font-size:9px;background:var(--gold);color:white;border-radius:10px;padding:1px 6px;margin-top:3px;">KINI</div>
+        </div>
+        <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center;box-shadow:var(--shadow);">
+          <div style="font-size:18px;">🌇</div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-top:4px;">Maghrib</div>
+          <div style="font-size:17px;font-weight:700;color:var(--green-dark);">7:28</div>
+        </div>
+        <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center;box-shadow:var(--shadow);">
+          <div style="font-size:18px;">🌙</div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-top:4px;">Isyak</div>
+          <div style="font-size:17px;font-weight:700;color:var(--green-dark);">8:42</div>
+        </div>
+        <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center;box-shadow:var(--shadow);">
+          <div style="font-size:18px;">🌄</div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-top:4px;">Syuruk</div>
+          <div style="font-size:17px;font-weight:700;color:var(--green-dark);">7:08</div>
+        </div>
+      </div>
+
+      <!-- Stat OKU -->
+      <div class="section-title">📊 Komuniti OKU Masjid Ismailiah</div>
+      <div class="grid-4" style="margin-bottom:24px;">
+        <div class="stat-card">
+          <div class="stat-icon">🦯</div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">OKU Penglihatan</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon">🦻</div>
+          <div class="stat-num">8</div>
+          <div class="stat-label">OKU Pendengaran</div>
+        </div>
+        <div class="stat-card" style="border-top-color:#0d9488;">
+          <div class="stat-icon">♿</div>
+          <div class="stat-num" style="color:#0d9488;">15</div>
+          <div class="stat-label">OKU Fizikal</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-icon">🤝</div>
+          <div class="stat-num">24</div>
+          <div class="stat-label">Sukarelawan Aktif</div>
+        </div>
+      </div>
+
+      <!-- Akses Pantas OKU -->
+      <div class="section-title">⚡ Akses Pantas OKU</div>
+      <div class="grid-4" style="margin-bottom:24px;">
+        <div onclick="tunjukOku('aktiviti')" style="background:white;border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:all 0.2s;" onmouseover="this.style.borderColor='#1a7a4a'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:30px;margin-bottom:8px;">📅</div>
+          <div style="font-weight:700;font-size:13px;color:var(--green-dark);">Aktiviti OKU</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Program & kelas khas</div>
+        </div>
+        <div onclick="tunjukOku('ibadah')" style="background:white;border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:all 0.2s;" onmouseover="this.style.borderColor='#c9a84c'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:30px;margin-bottom:8px;">🕌</div>
+          <div style="font-weight:700;font-size:13px;color:var(--green-dark);">Panduan Ibadah</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Solat duduk, tayammum</div>
+        </div>
+        <div onclick="tunjukOku('tracker')" style="background:white;border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:all 0.2s;" onmouseover="this.style.borderColor='#7c5cd8'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:30px;margin-bottom:8px;">📿</div>
+          <div style="font-weight:700;font-size:13px;color:var(--green-dark);">Tracker Ibadah</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Rekod solat & zikir</div>
+        </div>
+        <div onclick="tunjukOku('aduan')" style="background:white;border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:all 0.2s;" onmouseover="this.style.borderColor='#e67e22'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:30px;margin-bottom:8px;">📢</div>
+          <div style="font-weight:700;font-size:13px;color:var(--green-dark);">Aduan & Cadangan</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Laporkan kemudahan</div>
+        </div>
+      </div>
+
+      <!-- Program Akan Datang -->
+      <div class="card">
+        <div class="card-header" style="background:var(--green-light);">
+          <span>📅</span><h2>Program Inklusif Akan Datang</h2>
+          <span class="badge" style="margin-left:auto;background:var(--green);color:white;font-size:11px;padding:2px 10px;border-radius:20px;">4 Program</span>
+        </div>
+        <div class="card-body">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead><tr>
+              <th style="background:var(--green);color:white;padding:9px 12px;text-align:left;font-size:12px;">Tarikh</th>
+              <th style="background:var(--green);color:white;padding:9px 12px;text-align:left;font-size:12px;">Program</th>
+              <th style="background:var(--green);color:white;padding:9px 12px;text-align:left;font-size:12px;">Sasaran</th>
+              <th style="background:var(--green);color:white;padding:9px 12px;text-align:left;font-size:12px;">Masa</th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;">5 Dis 2026</td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;">Kelas Tajwid Audio (OKU Buta)</td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;"><span style="background:#fff3e0;color:#8a4a00;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">🦯 Penglihatan</span></td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;">9:00 pagi</td></tr>
+              <tr><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;">10 Dis 2026</td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;">Ceramah BIM — Fiqh Ramadan</td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;"><span style="background:#cce5ff;color:#004085;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">🦻 Pendengaran</span></td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;">8:30 malam</td></tr>
+              <tr><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;">12 Dis 2026</td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;">Gotong-Royong Kemudahan OKU</td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;"><span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">♿ Semua OKU</span></td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;">8:00 pagi</td></tr>
+              <tr><td style="padding:9px 12px;">19 Dis 2026</td><td style="padding:9px 12px;">Majlis Apresiasi Warga OKU</td><td style="padding:9px 12px;"><span style="background:#f0ebff;color:#7c5cd8;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">🌟 Semua</span></td><td style="padding:9px 12px;">3:00 petang</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /oku-utama -->
+
+    <!-- ── SUB: AKTIVITI OKU ── -->
+    <div id="oku-aktiviti" class="oku-sub" style="display:none;">
+      <div class="section-title">📅 Aktiviti & Program Khas OKU</div>
+
+      <!-- BUTA -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header" style="background:#fff3e0;">
+          <span>🦯</span><h2 style="color:#8a4a00;">Program untuk OKU Penglihatan (Buta / Rabun)</h2>
+        </div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div style="border:1px solid #ffe0b2;border-radius:10px;padding:14px;background:#fffaf5;">
+              <div style="font-weight:700;font-size:13px;color:#8a4a00;margin-bottom:6px;">🎙️ Kelas Tajwid Audio</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;">Belajar tajwid Al-Quran melalui rakaman audio. Panduan bacaan huruf, hukum nun mati, mad dan sebagainya dengan suara yang jelas dan perlahan.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:#fff3e0;color:#8a4a00;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📅 Setiap Sabtu</span>
+                <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">🕘 9:00 pagi</span>
+              </div>
+            </div>
+            <div style="border:1px solid #ffe0b2;border-radius:10px;padding:14px;background:#fffaf5;">
+              <div style="font-weight:700;font-size:13px;color:#8a4a00;margin-bottom:6px;">📖 Kuliah Al-Quran Audio</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;">Kuliah tafsir Al-Quran dengan bacaan ayat dan terjemahan bahasa Melayu. Dirakam untuk dimuat turun dan didengar bila-bila masa.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:#fff3e0;color:#8a4a00;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📅 Setiap Rabu</span>
+                <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">🕗 8:00 malam</span>
+              </div>
+            </div>
+            <div style="border:1px solid #ffe0b2;border-radius:10px;padding:14px;background:#fffaf5;">
+              <div style="font-weight:700;font-size:13px;color:#8a4a00;margin-bottom:6px;">🗺️ Latihan Navigasi Masjid</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;">Sesi latihan dalam masjid bersama sukarelawan — kenali laluan ke dewan solat, wudhu', tandas dan parkir. Gunakan tongkat putih dengan bimbingan.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:#fff3e0;color:#8a4a00;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📅 Bulanan</span>
+                <span style="background:#cce5ff;color:#004085;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">👤 Daftarkan diri</span>
+              </div>
+            </div>
+            <div style="border:1px solid #ffe0b2;border-radius:10px;padding:14px;background:#fffaf5;">
+              <div style="font-weight:700;font-size:13px;color:#8a4a00;margin-bottom:6px;">🤲 Kelas Hafazan Surah Pendek</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;">Hafaz surah-surah pendek Juzuk 30 melalui kaedah ulangan audio. Ustaz baca, pelajar ulang — sesuai untuk yang tidak boleh membaca teks.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:#fff3e0;color:#8a4a00;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📅 Setiap Ahad</span>
+                <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">🕙 10:00 pagi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PEKAK -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header" style="background:#e8f4fd;">
+          <span>🦻</span><h2 style="color:#1a4f7a;">Program untuk OKU Pendengaran (Pekak / OHH)</h2>
+        </div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div style="border:1px solid #b8daff;border-radius:10px;padding:14px;background:#f0f8ff;">
+              <div style="font-weight:700;font-size:13px;color:#1a4f7a;margin-bottom:6px;">🤟 Kelas Bahasa Isyarat Malaysia (BIM) Ibadah</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;">Belajar isyarat BIM untuk istilah-istilah ibadah: solat, wudhu', zakat, puasa dan haji. Diajar oleh jurulatih BIM bertauliah.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:#cce5ff;color:#004085;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📅 Setiap Isnin</span>
+                <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">🕗 8:30 malam</span>
+              </div>
+            </div>
+            <div style="border:1px solid #b8daff;border-radius:10px;padding:14px;background:#f0f8ff;">
+              <div style="font-weight:700;font-size:13px;color:#1a4f7a;margin-bottom:6px;">📝 Khutbah Jumaat — Teks & BIM</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;">Teks penuh khutbah Jumaat dipaparkan pada skrin TV dalam masjid. Penterjemah BIM hadir setiap minggu untuk OKU pendengaran.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:#cce5ff;color:#004085;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📅 Setiap Jumaat</span>
+                <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">🕐 1:00 tengah hari</span>
+              </div>
+            </div>
+            <div style="border:1px solid #b8daff;border-radius:10px;padding:14px;background:#f0f8ff;">
+              <div style="font-weight:700;font-size:13px;color:#1a4f7a;margin-bottom:6px;">📱 Ceramah Melalui Aplikasi Teks</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;">Ceramah agama ditranskripsi secara langsung (live caption) dalam aplikasi. OKU boleh ikut ceramah melalui teks besar di skrin telefon.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:#cce5ff;color:#004085;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📅 Setiap Khamis</span>
+                <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">🕗 8:00 malam</span>
+              </div>
+            </div>
+            <div style="border:1px solid #b8daff;border-radius:10px;padding:14px;background:#f0f8ff;">
+              <div style="font-weight:700;font-size:13px;color:#1a4f7a;margin-bottom:6px;">🌙 Kelas Fiqh OKU (Visual)</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;">Hukum-hukum fiqh ibadah khusus OKU disampai dalam format visual: gambar, carta, dan slaid bergambar besar dengan panduan BIM.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:#cce5ff;color:#004085;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📅 2x sebulan</span>
+                <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">🕗 8:00 malam</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIZIKAL -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header" style="background:#e0f7f5;">
+          <span>♿</span><h2 style="color:#0a5248;">Program untuk OKU Fizikal (Mobiliti Terhad)</h2>
+        </div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div style="border:1px solid #80cbc4;border-radius:10px;padding:14px;background:#f0fdfc;">
+              <div style="font-weight:700;font-size:13px;color:#0a5248;margin-bottom:6px;">🚐 Perkhidmatan Jemputan Masjid</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;">Sukarelawan akan menjemput OKU fizikal dari rumah ke masjid untuk solat Jumaat, ceramah dan program khas. Daftar setiap minggu.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:#e0f7f5;color:#0a5248;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📅 Setiap Jumaat</span>
+                <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📞 Daftar sehari awal</span>
+              </div>
+            </div>
+            <div style="border:1px solid #80cbc4;border-radius:10px;padding:14px;background:#f0fdfc;">
+              <div style="font-weight:700;font-size:13px;color:#0a5248;margin-bottom:6px;">🦽 Pinjam Kerusi Roda Percuma</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;">Masjid menyediakan 2 unit kerusi roda untuk dipinjam semasa di masjid. Hubungi pejabat masjid atau sukarelawan untuk tempahan.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:#e0f7f5;color:#0a5248;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">2 Unit Tersedia</span>
+                <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📞 019-9586181</span>
+              </div>
+            </div>
+            <div style="border:1px solid #80cbc4;border-radius:10px;padding:14px;background:#f0fdfc;">
+              <div style="font-weight:700;font-size:13px;color:#0a5248;margin-bottom:6px;">🪑 Solat Jemaah Berkursi</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;">Ruang khas di barisan hadapan untuk OKU yang bersolat menggunakan kerusi. Imam masjid sedia membantu dan membimbing kaedah solat duduk.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:#e0f7f5;color:#0a5248;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📅 Setiap waktu solat</span>
+                <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">6 Tempat Khas</span>
+              </div>
+            </div>
+            <div style="border:1px solid #80cbc4;border-radius:10px;padding:14px;background:#f0fdfc;">
+              <div style="font-weight:700;font-size:13px;color:#0a5248;margin-bottom:6px;">🏃 Senaman Ringan Warga OKU</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.6;">Program senaman ringan dan terapi fizikal bersama sukarelawan latihan. Sesuai untuk OKU fizikal dan warga tua yang tinggal berdekatan masjid.</div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:#e0f7f5;color:#0a5248;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📅 Setiap Ahad pagi</span>
+                <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">🕗 7:00 pagi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMUA OKU -->
+      <div class="card">
+        <div class="card-header" style="background:var(--green-light);">
+          <span>🌟</span><h2>Program untuk Semua OKU</h2>
+        </div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
+            <div style="border:1px solid var(--border);border-radius:10px;padding:14px;background:white;box-shadow:var(--shadow);">
+              <div style="font-size:24px;margin-bottom:8px;">🤲</div>
+              <div style="font-weight:700;font-size:13px;color:var(--green-dark);margin-bottom:5px;">Majlis Doa Kesihatan OKU</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.5;">Majlis doa berjemaah khusus untuk kesihatan dan ketenangan jiwa warga OKU. Diadakan setiap bulan selepas solat Asar.</div>
+              <div style="margin-top:8px;font-size:11px;font-weight:600;color:var(--green);">📅 Bulanan · Ahad pertama</div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:10px;padding:14px;background:white;box-shadow:var(--shadow);">
+              <div style="font-size:24px;margin-bottom:8px;">👨‍👩‍👧</div>
+              <div style="font-weight:700;font-size:13px;color:var(--green-dark);margin-bottom:5px;">Majlis Silaturrahim OKU</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.5;">Majlis makan tengah hari dan bersembang bersama OKU, keluarga dan sukarelawan. Mempererat ukhuwah sesama komuniti masjid.</div>
+              <div style="margin-top:8px;font-size:11px;font-weight:600;color:var(--green);">📅 Suku tahunan</div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:10px;padding:14px;background:white;box-shadow:var(--shadow);">
+              <div style="font-size:24px;margin-bottom:8px;">🎓</div>
+              <div style="font-weight:700;font-size:13px;color:var(--green-dark);margin-bottom:5px;">Bengkel Teknologi untuk OKU</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.5;">Bengkel penggunaan telefon pintar untuk OKU: cara guna aplikasi, screen reader, kamera, WhatsApp dan aplikasi ibadah.</div>
+              <div style="margin-top:8px;font-size:11px;font-weight:600;color:var(--green);">📅 2x setahun</div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:10px;padding:14px;background:white;box-shadow:var(--shadow);">
+              <div style="font-size:24px;margin-bottom:8px;">💰</div>
+              <div style="font-weight:700;font-size:13px;color:var(--green-dark);margin-bottom:5px;">Bantuan Zakat Asnaf OKU</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.5;">Penyaluran bantuan zakat asnaf fakir/miskin kepada OKU layak. Hubungi bendahari masjid atau pejabat MAIK untuk permohonan.</div>
+              <div style="margin-top:8px;font-size:11px;font-weight:600;color:var(--green);">📅 Sepanjang tahun</div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:10px;padding:14px;background:white;box-shadow:var(--shadow);">
+              <div style="font-size:24px;margin-bottom:8px;">🏆</div>
+              <div style="font-weight:700;font-size:13px;color:var(--green-dark);margin-bottom:5px;">Majlis Apresiasi Warga OKU</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.5;">Majlis menghargai sumbangan dan kecekalan warga OKU. Anugerah, sijil penghargaan dan jamuan makan bersama AJK masjid.</div>
+              <div style="margin-top:8px;font-size:11px;font-weight:600;color:var(--green);">📅 Tahunan · Dis</div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:10px;padding:14px;background:white;box-shadow:var(--shadow);">
+              <div style="font-size:24px;margin-bottom:8px;">🩺</div>
+              <div style="font-weight:700;font-size:13px;color:var(--green-dark);margin-bottom:5px;">Kem Kesihatan OKU</div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.5;">Pemeriksaan kesihatan percuma, kaunseling dan saringan penyakit kronik. Kerjasama dengan Klinik Kesihatan daerah dan Biro Kebajikan.</div>
+              <div style="margin-top:8px;font-size:11px;font-weight:600;color:var(--green);">📅 2x setahun</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /oku-aktiviti -->
+
+    <!-- ── SUB: PANDUAN IBADAH ── -->
+    <div id="oku-ibadah" class="oku-sub" style="display:none;">
+      <div class="section-title">🕌 Panduan Ibadah Khas OKU</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px;">
+        <div class="card">
+          <div class="card-header" style="background:var(--green-light);"><span>🕌</span><h2>Solat Duduk / Kerusi</h2></div>
+          <div class="card-body">
+            <p style="font-size:12px;color:var(--muted);margin-bottom:10px;"><strong>Hukum:</strong> Harus bagi yang tidak mampu berdiri.</p>
+            <ol style="padding-left:16px;font-size:13px;line-height:1.9;">
+              <li>Niat solat seperti biasa</li>
+              <li>Takbiratul Ihram dalam duduk</li>
+              <li>Ruku' — bongkokkan badan ke depan</li>
+              <li>Sujud — bongkok lebih dalam / isyarat</li>
+              <li>Tahiyyat & salam seperti biasa</li>
+            </ol>
+            <div style="margin-top:12px;padding:10px;background:var(--green-light);border-radius:8px;font-size:12px;color:var(--green-dark);">
+              💡 Imam akan tunggu OKU selesai setiap rakaat jika perlu.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" style="background:var(--gold-light);"><span>💧</span><h2>Tayammum (Ganti Wudhu')</h2></div>
+          <div class="card-body">
+            <p style="font-size:12px;color:var(--muted);margin-bottom:10px;"><strong>Harus jika:</strong> OKU tidak boleh/berbahaya guna air.</p>
+            <ol style="padding-left:16px;font-size:13px;line-height:1.9;">
+              <li>Niat tayammum</li>
+              <li>Sapukan tanah/debu ke muka sekali</li>
+              <li>Sapukan ke kedua tangan hingga pergelangan</li>
+              <li>Tayammum sah untuk 1 waktu solat</li>
+              <li>Batal jika ada air atau hadas berlaku</li>
+            </ol>
+            <div style="margin-top:12px;padding:10px;background:var(--gold-light);border-radius:8px;font-size:12px;color:#7a5e1a;">
+              💡 Debu tayammum boleh disimpan dalam bekas kecil di kerusi roda.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" style="background:#e8f4fd;"><span>🌙</span><h2>Puasa bagi OKU</h2></div>
+          <div class="card-body">
+            <p style="font-size:12px;color:var(--muted);margin-bottom:10px;"><strong>Kategori:</strong> Bergantung kepada keupayaan OKU.</p>
+            <ol style="padding-left:16px;font-size:13px;line-height:1.9;">
+              <li>OKU sihat — wajib puasa seperti biasa</li>
+              <li>OKU sakit sementara — qadha selepas sembuh</li>
+              <li>OKU sakit kronik — boleh bayar fidyah</li>
+              <li>OKU mental — dikecualikan sepenuhnya</li>
+            </ol>
+            <div style="margin-top:12px;padding:10px;background:#e8f4fd;border-radius:8px;font-size:12px;color:#1a4f7a;">
+              💡 Rujuk imam masjid untuk kepastian hukum individu.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header" style="background:var(--gold-light);"><span>📜</span><h2>Rujukan Fatwa & Hukum OKU</h2></div>
+        <div class="card-body">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead><tr>
+              <th style="background:var(--green);color:white;padding:9px 12px;text-align:left;font-size:12px;">Topik</th>
+              <th style="background:var(--green);color:white;padding:9px 12px;text-align:left;font-size:12px;">Hukum</th>
+              <th style="background:var(--green);color:white;padding:9px 12px;text-align:left;font-size:12px;">Rujukan</th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;">Solat menggunakan kerusi roda</td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;"><span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">Harus</span></td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;font-size:12px;color:var(--muted);">Fatwa MFN 2015</td></tr>
+              <tr><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;">Wudhu' dengan 1 tangan</td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;"><span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">Sah</span></td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;font-size:12px;color:var(--muted);">Fiqh Mazhab Syafie</td></tr>
+              <tr><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;">Zakat bagi OKU tidak bekerja</td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;"><span style="background:var(--gold-light);color:#856404;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">Dikecualikan</span></td><td style="padding:9px 12px;border-bottom:1px solid #eef0f3;font-size:12px;color:var(--muted);">JAKIM — Panduan Zakat OKU</td></tr>
+              <tr><td style="padding:9px 12px;">Haji/Umrah bagi OKU fizikal</td><td style="padding:9px 12px;"><span style="background:#cce5ff;color:#004085;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">Wajib jika mampu</span></td><td style="padding:9px 12px;font-size:12px;color:var(--muted);">Tabung Haji — Skim OKU</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /oku-ibadah -->
+
+    <!-- ── SUB: KEMUDAHAN ── -->
+    <div id="oku-kemudahan" class="oku-sub" style="display:none;">
+      <div class="section-title">♿ Kemudahan OKU di Masjid Ismailiah</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+        <div class="card">
+          <div class="card-header" style="background:#e0f7f5;"><span>✅</span><h2 style="color:#0a5248;">Senarai Kemudahan Tersedia</h2></div>
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;">
+              <span style="font-size:22px;width:38px;height:38px;background:#e0f7f5;border-radius:8px;display:flex;align-items:center;justify-content:center;">🛤️</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:13px;">Ramp Masuk (Pintu Utama)</div><div style="font-size:11px;color:var(--muted);">Kecerunan 1:12 · Lebar 1.2m</div></div>
+              <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">✓ Ada</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;">
+              <span style="font-size:22px;width:38px;height:38px;background:#e0f7f5;border-radius:8px;display:flex;align-items:center;justify-content:center;">🚿</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:13px;">Tempat Wudhu' Khas OKU</div><div style="font-size:11px;color:var(--muted);">Kerusi wudhu' · Pegangan dinding</div></div>
+              <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">✓ Ada</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;">
+              <span style="font-size:22px;width:38px;height:38px;background:#e0f7f5;border-radius:8px;display:flex;align-items:center;justify-content:center;">🪑</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:13px;">Ruang Solat Kerusi Roda</div><div style="font-size:11px;color:var(--muted);">Barisan hadapan · 6 tempat</div></div>
+              <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">✓ Ada</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;">
+              <span style="font-size:22px;width:38px;height:38px;background:#e0f7f5;border-radius:8px;display:flex;align-items:center;justify-content:center;">🚻</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:13px;">Tandas OKU</div><div style="font-size:11px;color:var(--muted);">Pegangan · Ruang luas · Butang kecemasan</div></div>
+              <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">✓ Ada</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;">
+              <span style="font-size:22px;width:38px;height:38px;background:#f8d7da;border-radius:8px;display:flex;align-items:center;justify-content:center;">🛗</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:13px;">Lif / Angkat (Tingkat 2)</div><div style="font-size:11px;color:var(--muted);">Dalam perancangan 2027</div></div>
+              <span style="background:#f8d7da;color:#721c24;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">Belum Ada</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;">
+              <span style="font-size:22px;width:38px;height:38px;background:#e0f7f5;border-radius:8px;display:flex;align-items:center;justify-content:center;">🅿️</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:13px;">Tempat Letak Kereta OKU</div><div style="font-size:11px;color:var(--muted);">3 lot berdekatan pintu masuk</div></div>
+              <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">✓ Ada</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-header" style="background:#e0f7f5;"><span>🦽</span><h2 style="color:#0a5248;">Pinjam Kerusi Roda</h2></div>
+            <div class="card-body">
+              <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px;">
+                <span style="font-size:40px;">🦽</span>
+                <div><div style="font-weight:700;font-size:16px;color:#0d9488;">2 Unit Tersedia</div><div style="font-size:12px;color:var(--muted);">Percuma · Stok semasa di masjid</div></div>
+              </div>
+              <div style="font-size:13px;color:var(--text);margin-bottom:12px;">Hubungi pejabat masjid atau sukarelawan di kaunter inklusif untuk mendapatkan kerusi roda semasa berkunjung ke masjid.</div>
+              <div style="display:flex;gap:8px;">
+                <a href="tel:019-9586181" style="background:#0d9488;color:white;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">📞 019-9586181</a>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="background:var(--green-light);"><span>🚐</span><h2>Minta Jemputan ke Masjid</h2></div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+                <div><label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Nama</label><input type="text" id="oku-jemput-nama" placeholder="Nama anda" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;"></div>
+                <div><label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">No. Telefon</label><input type="tel" id="oku-jemput-tel" placeholder="01X-XXXXXXX" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;"></div>
+              </div>
+              <div style="margin-bottom:12px;"><label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">Alamat / Kawasan</label><input type="text" id="oku-jemput-alamat" placeholder="cth: Kg. Kubang Terap" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;"></div>
+              <button onclick="hantarJemput()" style="background:var(--green);color:white;border:none;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">🚐 Hantar Permintaan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /oku-kemudahan -->
+
+    <!-- ── SUB: TRACKER IBADAH ── -->
+    <div id="oku-tracker" class="oku-sub" style="display:none;">
+      <div class="section-title">📿 Tracker Ibadah Harian OKU</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+        <div class="card">
+          <div class="card-header" style="background:var(--green-light);"><span>🕌</span><h2>Rekod Solat Hari Ini</h2></div>
+          <div class="card-body">
+            <div id="tracker-solat-list">
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;">
+                <span style="font-size:18px;">🌅</span>
+                <div style="flex:1;font-weight:600;font-size:13px;">Subuh</div>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;">
+                  <input type="checkbox" id="solat-subuh" onchange="updateTracker()" style="width:18px;height:18px;accent-color:var(--green);cursor:pointer;">
+                  <span id="lbl-subuh" style="color:var(--muted);">Belum</span>
+                </label>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;">
+                <span style="font-size:18px;">🌤️</span>
+                <div style="flex:1;font-weight:600;font-size:13px;">Zohor</div>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;">
+                  <input type="checkbox" id="solat-zohor" onchange="updateTracker()" style="width:18px;height:18px;accent-color:var(--green);cursor:pointer;">
+                  <span id="lbl-zohor" style="color:var(--muted);">Belum</span>
+                </label>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;">
+                <span style="font-size:18px;">🌞</span>
+                <div style="flex:1;font-weight:600;font-size:13px;">Asar</div>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;">
+                  <input type="checkbox" id="solat-asar" onchange="updateTracker()" style="width:18px;height:18px;accent-color:var(--green);cursor:pointer;">
+                  <span id="lbl-asar" style="color:var(--muted);">Belum</span>
+                </label>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;">
+                <span style="font-size:18px;">🌇</span>
+                <div style="flex:1;font-weight:600;font-size:13px;">Maghrib</div>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;">
+                  <input type="checkbox" id="solat-maghrib" onchange="updateTracker()" style="width:18px;height:18px;accent-color:var(--green);cursor:pointer;">
+                  <span id="lbl-maghrib" style="color:var(--muted);">Belum</span>
+                </label>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;">
+                <span style="font-size:18px;">🌙</span>
+                <div style="flex:1;font-weight:600;font-size:13px;">Isyak</div>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;">
+                  <input type="checkbox" id="solat-isyak" onchange="updateTracker()" style="width:18px;height:18px;accent-color:var(--green);cursor:pointer;">
+                  <span id="lbl-isyak" style="color:var(--muted);">Belum</span>
+                </label>
+              </div>
+            </div>
+            <div style="margin-top:14px;padding:14px;background:var(--green-light);border-radius:10px;text-align:center;">
+              <div style="font-size:28px;font-weight:800;color:var(--green-dark);" id="tracker-count">0 / 5</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Solat selesai hari ini</div>
+              <div style="background:#e9ecef;border-radius:20px;height:10px;overflow:hidden;margin-top:8px;">
+                <div id="tracker-bar" style="height:100%;border-radius:20px;background:var(--green);width:0%;transition:width 0.3s;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-header" style="background:var(--gold-light);"><span>📿</span><h2>Zikir & Doa Harian</h2></div>
+            <div class="card-body">
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;">
+                <span style="font-size:22px;">🤲</span>
+                <div style="flex:1;"><div style="font-weight:600;font-size:13px;">Zikir selepas solat (33x)</div><div style="font-size:11px;color:var(--muted);">Subhanallah, Alhamdulillah, Allahuakbar</div></div>
+                <input type="checkbox" id="zikir-solat" style="width:18px;height:18px;accent-color:var(--gold);cursor:pointer;">
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;">
+                <span style="font-size:22px;">📖</span>
+                <div style="flex:1;"><div style="font-weight:600;font-size:13px;">Baca Al-Quran (muka surat / audio)</div><div style="font-size:11px;color:var(--muted);">Sekurang-kurang 1 muka surat / hari</div></div>
+                <input type="checkbox" id="zikir-quran" style="width:18px;height:18px;accent-color:var(--gold);cursor:pointer;">
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;">
+                <span style="font-size:22px;">🌟</span>
+                <div style="flex:1;"><div style="font-weight:600;font-size:13px;">Doa pagi & petang</div><div style="font-size:11px;color:var(--muted);">Ayatul Kursi + 3 Qul</div></div>
+                <input type="checkbox" id="zikir-doa" style="width:18px;height:18px;accent-color:var(--gold);cursor:pointer;">
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;">
+                <span style="font-size:22px;">🕌</span>
+                <div style="flex:1;"><div style="font-weight:600;font-size:13px;">Solat sunat (Rawatib/Dhuha)</div><div style="font-size:11px;color:var(--muted);">Sunat Fajr / Dhuha 2–12 rakaat</div></div>
+                <input type="checkbox" id="zikir-sunat" style="width:18px;height:18px;accent-color:var(--gold);cursor:pointer;">
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="background:#e8f4fd;"><span>📊</span><h2>Rekod Minggu Ini</h2></div>
+            <div class="card-body">
+              <div id="weekly-tracker" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;">
+                <div style="font-size:11px;color:var(--muted);">Ahd</div><div style="font-size:11px;color:var(--muted);">Isn</div><div style="font-size:11px;color:var(--muted);">Sel</div><div style="font-size:11px;color:var(--muted);">Rab</div><div style="font-size:11px;color:var(--muted);">Kha</div><div style="font-size:11px;color:var(--muted);">Jum</div><div style="font-size:11px;color:var(--muted);">Sab</div>
+                <div style="background:var(--green);color:white;border-radius:6px;padding:6px 2px;font-size:11px;font-weight:700;">5/5</div>
+                <div style="background:var(--green);color:white;border-radius:6px;padding:6px 2px;font-size:11px;font-weight:700;">5/5</div>
+                <div style="background:#a8d5b8;color:white;border-radius:6px;padding:6px 2px;font-size:11px;font-weight:700;">4/5</div>
+                <div style="background:var(--green);color:white;border-radius:6px;padding:6px 2px;font-size:11px;font-weight:700;">5/5</div>
+                <div style="background:#a8d5b8;color:white;border-radius:6px;padding:6px 2px;font-size:11px;font-weight:700;">3/5</div>
+                <div style="background:var(--green);color:white;border-radius:6px;padding:6px 2px;font-size:11px;font-weight:700;">5/5</div>
+                <div style="background:#e9ecef;color:var(--muted);border-radius:6px;padding:6px 2px;font-size:11px;">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /oku-tracker -->
+
+    <!-- ── SUB: ADUAN ── -->
+    <div id="oku-aduan" class="oku-sub" style="display:none;">
+      <div class="section-title">📢 Aduan & Maklum Balas OKU</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="card">
+          <div class="card-header" style="background:#fff3e0;"><span>📋</span><h2 style="color:#8a4a00;">Borang Aduan / Cadangan</h2></div>
+          <div class="card-body">
+            <div style="margin-bottom:12px;">
+              <label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;">Nama (Pilihan)</label>
+              <input type="text" id="aduan-nama" placeholder="Nama anda (atau tinggalkan kosong)" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;">
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;">Jenis OKU</label>
+              <select id="aduan-jenis" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;">
+                <option value="">-- Pilih --</option>
+                <option>OKU Penglihatan (Buta/Rabun)</option>
+                <option>OKU Pendengaran (Pekak/OHH)</option>
+                <option>OKU Fizikal (Mobiliti Terhad)</option>
+                <option>Keluarga / Penjaga OKU</option>
+                <option>Sukarelawan</option>
+              </select>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;">Kategori Aduan</label>
+              <select id="aduan-kategori" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;">
+                <option value="">-- Pilih --</option>
+                <option>Kemudahan Fizikal (ramp, tandas, wudhu')</option>
+                <option>Program & Aktiviti OKU</option>
+                <option>Layanan Staf / Sukarelawan</option>
+                <option>Cadangan Program Baharu</option>
+                <option>Keperluan Peralatan OKU</option>
+                <option>Lain-lain</option>
+              </select>
+            </div>
+            <div style="margin-bottom:14px;">
+              <label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;">Penerangan Aduan / Cadangan</label>
+              <textarea id="aduan-teks" placeholder="Terangkan aduan atau cadangan anda dengan terperinci..." style="width:100%;padding:9px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;min-height:100px;resize:vertical;"></textarea>
+            </div>
+            <button onclick="hantarAduan()" style="background:var(--green);color:white;border:none;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;">📢 Hantar Aduan</button>
+            <div id="aduan-msg" style="margin-top:10px;font-size:12px;min-height:20px;text-align:center;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="background:var(--green-light);"><span>📊</span><h2>Aduan Terkini & Status</h2></div>
+          <div class="card-body">
+            <div id="aduan-senarai">
+              <div style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;background:white;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+                  <div style="font-weight:700;font-size:13px;">Ramp pintu sisi masih sempit</div>
+                  <span style="background:#d4edda;color:#155724;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">✓ Diselesaikan</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted);">OKU Fizikal · 15 Nov 2026</div>
+                <div style="font-size:12px;color:var(--text);margin-top:4px;">Ramp telah dinaik taraf kepada lebar 1.2m oleh Biro Pembangunan.</div>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;background:white;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+                  <div style="font-weight:700;font-size:13px;">Tiada penterjemah BIM untuk ceramah malam</div>
+                  <span style="background:#fff3cd;color:#856404;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">⏳ Dalam Proses</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted);">OKU Pendengaran · 20 Nov 2026</div>
+                <div style="font-size:12px;color:var(--text);margin-top:4px;">Sedang mencari sukarelawan BIM untuk ceramah malam Khamis.</div>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:12px;background:white;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+                  <div style="font-weight:700;font-size:13px;">Cadang: Tambah lampu terang di koridor wudhu'</div>
+                  <span style="background:#cce5ff;color:#004085;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;">📋 Dalam Semakan</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted);">OKU Penglihatan · 25 Nov 2026</div>
+                <div style="font-size:12px;color:var(--text);margin-top:4px;">Cadangan telah diterima dan dibincang dalam mesyuarat AJK.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /oku-aduan -->
+
+    <!-- ── SUB: SUKARELAWAN ── -->
+    <div id="oku-sukarelawan" class="oku-sub" style="display:none;">
+      <div class="section-title">🤝 Jaringan Sukarelawan Inklusif</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="card">
+          <div class="card-header" style="background:var(--green-light);"><span>🙋</span><h2>Sukarelawan Aktif</h2><span style="margin-left:auto;background:var(--green);color:white;font-size:11px;padding:2px 10px;border-radius:20px;">24 Orang</span></div>
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:white;">
+              <div style="width:42px;height:42px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:700;flex-shrink:0;">A</div>
+              <div style="flex:1;"><div style="font-weight:700;font-size:13px;">Ahmad Hafiz</div><div style="font-size:12px;color:var(--muted);">Pemandu Jemputan · OKU Fizikal</div></div>
+              <a href="tel:019-9586181" style="background:var(--green);color:white;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">📞</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:white;">
+              <div style="width:42px;height:42px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:700;flex-shrink:0;">S</div>
+              <div style="flex:1;"><div style="font-weight:700;font-size:13px;">Siti Zainab</div><div style="font-size:12px;color:var(--muted);">Penterjemah BIM · OKU Pendengaran</div></div>
+              <a href="tel:013-9332347" style="background:var(--blue);color:white;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">📞</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:white;">
+              <div style="width:42px;height:42px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:700;flex-shrink:0;">R</div>
+              <div style="flex:1;"><div style="font-weight:700;font-size:13px;">Razif Hamdan</div><div style="font-size:12px;color:var(--muted);">Pembaca Al-Quran · OKU Penglihatan</div></div>
+              <a href="tel:017-9390965" style="background:var(--gold);color:white;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">📞</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--border);border-radius:10px;background:white;">
+              <div style="width:42px;height:42px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:700;flex-shrink:0;">N</div>
+              <div style="flex:1;"><div style="font-weight:700;font-size:13px;">Norzaimah</div><div style="font-size:12px;color:var(--muted);">Bantuan Wudhu' · OKU Fizikal Wanita</div></div>
+              <a href="tel:016-8442973" style="background:#0d9488;color:white;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">📞</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" style="background:var(--gold-light);"><span>✍️</span><h2>Daftar Sebagai Sukarelawan</h2></div>
+          <div class="card-body">
+            <div style="margin-bottom:12px;"><label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;">Nama Penuh</label><input type="text" id="vol-nama2" placeholder="Nama anda" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;"></div>
+            <div style="margin-bottom:12px;"><label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;">No. Telefon</label><input type="tel" id="vol-tel2" placeholder="01X-XXXXXXX" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;"></div>
+            <div style="margin-bottom:12px;"><label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;">Bidang Bantuan</label>
+              <select id="vol-bidang2" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;">
+                <option>Pemandu / Jemputan OKU</option>
+                <option>Penterjemah BIM</option>
+                <option>Pembaca Al-Quran (OKU Buta)</option>
+                <option>Bantuan Wudhu' OKU</option>
+                <option>Pengurusan Program</option>
+                <option>Gotong-Royong Kemudahan</option>
+                <option>Lain-lain</option>
+              </select>
+            </div>
+            <div style="margin-bottom:14px;"><label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;">Masa Lapang</label>
+              <select id="vol-masa2" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;">
+                <option>Hujung minggu sahaja</option>
+                <option>Hari bekerja (pagi)</option>
+                <option>Malam sahaja</option>
+                <option>Fleksibel — bila-bila masa</option>
+              </select>
+            </div>
+            <button onclick="daftarSukarelawan()" style="background:var(--green);color:white;border:none;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;">✅ Daftar Sekarang</button>
+            <div id="vol-msg" style="margin-top:10px;font-size:12px;min-height:20px;text-align:center;"></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /oku-sukarelawan -->
+
+    </div><!-- /kandungan panel -->
+  </div><!-- /panel-inklusif -->
+
 </div><!-- /main -->
 
 <script>
@@ -2169,8 +2974,11 @@
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('panel-' + id).classList.add('active');
-    const idx = ['dashboard','kpi','kertaskerja','kewangan','aset','takwim','penarafan','ajk'].indexOf(id);
-    if (idx > -1) document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+    const idx = ['dashboard','kpi','kertaskerja','kewangan','aset','takwim','penarafan','ajk','inklusif'].indexOf(id);
+    if (idx > -1) {
+      var allTabs = document.querySelectorAll('.tab-btn');
+      if (allTabs[idx]) allTabs[idx].classList.add('active');
+    }
     window.scrollTo(0, 0);
   }
 
@@ -3470,10 +4278,31 @@
       width:100%;padding:12px;
       background:linear-gradient(135deg,#8B0000 0%,#c0392b 100%);
       color:white;border:none;border-radius:8px;font-size:14px;font-weight:700;
-      cursor:pointer;letter-spacing:0.5px;transition:opacity 0.2s;margin-bottom:16px;"
+      cursor:pointer;letter-spacing:0.5px;transition:opacity 0.2s;margin-bottom:12px;"
       onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
       🔐 LOG MASUK
     </button>
+
+    <!-- Pemisah -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <div style="flex:1;height:1px;background:#eee;"></div>
+      <span style="font-size:11px;color:#ccc;">atau</span>
+      <div style="flex:1;height:1px;background:#eee;"></div>
+    </div>
+
+    <!-- Butang OKU -->
+    <button onclick="bukaPilihanOKU()" style="
+      width:100%;padding:11px;
+      background:linear-gradient(135deg,#0f5533,#1a7a4a);
+      color:white;border:none;border-radius:8px;font-size:13px;font-weight:700;
+      cursor:pointer;transition:opacity 0.2s;margin-bottom:16px;
+      display:flex;align-items:center;justify-content:center;gap:8px;"
+      onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
+      <img src="Inclusive Mosque Community Logo.png" alt="" style="height:22px;width:auto;filter:brightness(10);">
+      ♿ MASUK SEBAGAI OKU / AWAM
+    </button>
+    <p style="font-size:10px;color:#ccc;margin-bottom:16px;">Tanpa kata laluan · Akses panel Ismailiah Inklusif sahaja</p>
+
     <p style="color:#bbb;font-size:10.5px;margin:0;">© 2026 Ismailiah Hub &nbsp;·&nbsp; Versi 1.0</p>
   </div>
 </div>
@@ -4141,6 +4970,267 @@
   // Tutup modal bila klik luar
   document.getElementById('modal-panduan').addEventListener('click', function(e){
     if (e.target === this) this.style.display = 'none';
+  });
+</script>
+
+<!-- ══════════ OKU OVERLAY — Skrin Pilih Masuk ══════════ -->
+<div id="oku-overlay" style="display:none;">
+  <div class="oku-card-wrap">
+    <img src="Inclusive Mosque Community Logo.png" alt="Ismailiah Inklusif" style="width:160px;margin:0 auto 10px;display:block;">
+    <h2 style="font-size:19px;font-weight:800;color:var(--green-dark);margin-bottom:4px;">Ismailiah Inklusif</h2>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:24px;line-height:1.5;">Masjid Ismailiah Mukim Kampung Kubang Terap<br><em style="color:var(--green-dark);font-style:italic;font-weight:600;">Bersama, Menuju Masjid Sejahtera</em><br>Pilih cara anda mengakses sistem ini</p>
+    <hr style="border:none;border-top:1px solid #eee;margin-bottom:20px;">
+    <button class="oku-masuk-btn" onclick="masukSebagaiOKU('buta')">
+      <span class="omb-icon">🦯</span>
+      <div><div class="omb-title">OKU Penglihatan (Buta / Rabun)</div><div class="omb-sub">Masuk tanpa login — akses panel OKU sahaja</div></div>
+    </button>
+    <button class="oku-masuk-btn" onclick="masukSebagaiOKU('pekak')">
+      <span class="omb-icon">🦻</span>
+      <div><div class="omb-title">OKU Pendengaran (Pekak / OHH)</div><div class="omb-sub">Masuk tanpa login — akses panel OKU sahaja</div></div>
+    </button>
+    <button class="oku-masuk-btn" onclick="masukSebagaiOKU('fizikal')">
+      <span class="omb-icon">♿</span>
+      <div><div class="omb-title">OKU Fizikal (Mobiliti Terhad)</div><div class="omb-sub">Masuk tanpa login — akses panel OKU sahaja</div></div>
+    </button>
+    <button class="oku-masuk-btn" onclick="masukSebagaiOKU('keluarga')">
+      <span class="omb-icon">👨‍👩‍👧</span>
+      <div><div class="omb-title">Keluarga / Penjaga OKU</div><div class="omb-sub">Masuk tanpa login — akses panel OKU sahaja</div></div>
+    </button>
+    <p style="font-size:11px;color:#ccc;margin-top:16px;">© 2026 Ismailiah Hub · Ismailiah Inklusif v1.0</p>
+  </div>
+</div>
+
+<script>
+  // ══════════ INKLUSIF OKU — LOGIK AKSES ══════════
+
+  var _okuMode = false; // true = mod OKU (sembunyikan tab AJK)
+
+  // Panggil dari butang "Masuk sebagai OKU" pada skrin login AJK
+  function bukaPilihanOKU() {
+    // Sembunyikan login overlay
+    var loginOv = document.getElementById('login-overlay');
+    if (loginOv) { loginOv.style.opacity = '0'; setTimeout(function(){ loginOv.style.display = 'none'; loginOv.style.opacity = '1'; }, 300); }
+    // Tunjuk overlay pilih jenis OKU
+    document.getElementById('oku-overlay').style.display = 'flex';
+  }
+
+  // Panggil bila tab Inklusif OKU diklik
+  var _origShowPanel = showPanel;
+  showPanel = function(id) {
+    if (id === 'inklusif') {
+      // Jika bukan AJK/admin yang sudah log masuk, tunjuk overlay pilihan OKU
+      var overlay = document.getElementById('login-overlay');
+      var isLoggedIn = overlay && overlay.style.display === 'none';
+      if (!isLoggedIn && !_okuMode) {
+        // Tunjuk overlay pilih jenis OKU
+        document.getElementById('oku-overlay').style.display = 'flex';
+        return;
+      }
+    }
+    _origShowPanel(id);
+  };
+
+  function masukSebagaiOKU(jenis) {
+    _okuMode = true;
+    // Sembunyikan overlay OKU
+    var o = document.getElementById('oku-overlay');
+    o.style.opacity = '0';
+    setTimeout(function(){ o.style.display = 'none'; o.style.opacity = '1'; }, 350);
+
+    // Sembunyikan login overlay jika masih ada
+    var loginOv = document.getElementById('login-overlay');
+    if (loginOv) loginOv.style.display = 'none';
+
+    // Sembunyikan SEMUA tab kecuali "Inklusif OKU"
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      if (btn.id !== 'tab-inklusif') {
+        btn.style.display = 'none';
+      }
+    });
+
+    // Sembunyikan header visi, hdr-user, butang panduan & log keluar
+    var hdrUser = document.getElementById('hdr-user');
+    if (hdrUser) hdrUser.style.display = 'none';
+    document.querySelectorAll('.nav-tabs > div button').forEach(function(b){ b.style.display = 'none'; });
+
+    // Tunjuk label OKU di header
+    var tabInklusif = document.getElementById('tab-inklusif');
+    if (tabInklusif) {
+      var ikonJenis = jenis==='buta'?'🦯':jenis==='pekak'?'🦻':jenis==='fizikal'?'♿':'👨‍👩‍👧';
+      var labelJenis = jenis==='buta'?'OKU Penglihatan':jenis==='pekak'?'OKU Pendengaran':jenis==='fizikal'?'OKU Fizikal':'Keluarga OKU';
+      // Tambah butang keluar mod OKU
+      var exitBtn = document.createElement('button');
+      exitBtn.textContent = '🚪 Keluar';
+      exitBtn.style.cssText = 'background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.25);color:white;border-radius:5px;padding:5px 10px;font-size:11px;cursor:pointer;margin-left:8px;';
+      exitBtn.onclick = function(){ location.reload(); };
+      var navDiv = document.querySelector('.nav-tabs > div');
+      if (navDiv) {
+        navDiv.style.display = 'flex';
+        navDiv.innerHTML = '<span style="color:rgba(255,255,255,0.8);font-size:12px;align-self:center;">' + ikonJenis + ' ' + labelJenis + '</span>';
+        navDiv.appendChild(exitBtn);
+      }
+    }
+
+    // Aktifkan panel inklusif
+    _origShowPanel('inklusif');
+  }
+
+  // ══ SUB-NAV OKU ══
+  function tunjukOku(id) {
+    document.querySelectorAll('.oku-sub').forEach(function(s){ s.style.display = 'none'; });
+    document.querySelectorAll('.oku-tab-btn').forEach(function(b){ b.classList.remove('active'); });
+    var el = document.getElementById('oku-' + id);
+    if (el) el.style.display = 'block';
+    var btns = document.querySelectorAll('.oku-tab-btn');
+    var order = ['utama','aktiviti','ibadah','kemudahan','tracker','aduan','sukarelawan'];
+    var idx = order.indexOf(id);
+    if (idx > -1 && btns[idx]) btns[idx].classList.add('active');
+    // Scroll ke bahagian kandungan (bawah header)
+    var kandungan = document.querySelector('#panel-inklusif [style*="padding:24px"]');
+    if (kandungan) kandungan.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ══ AKSESIBILITI OKU ══
+  var _okuLargeText = false;
+  var _okuContrast = false;
+
+  function toggleOkuLargeText() {
+    _okuLargeText = !_okuLargeText;
+    var panel = document.getElementById('panel-inklusif');
+    if (panel) panel.style.fontSize = _okuLargeText ? '17px' : '';
+    var btn = document.getElementById('oku-btn-large');
+    if (btn) btn.style.background = _okuLargeText ? '#c9a84c' : 'rgba(255,255,255,0.12)';
+  }
+
+  function toggleOkuContrast() {
+    _okuContrast = !_okuContrast;
+    var panel = document.getElementById('panel-inklusif');
+    if (panel) {
+      panel.style.background = _okuContrast ? '#000' : '';
+      panel.style.color = _okuContrast ? '#fff' : '';
+    }
+    var btn = document.getElementById('oku-btn-contrast');
+    if (btn) btn.style.background = _okuContrast ? '#c9a84c' : 'rgba(255,255,255,0.12)';
+  }
+
+  function okubacaSuara() {
+    var aktif = document.querySelector('.oku-sub[style*="block"]') || document.querySelector('.oku-sub.active');
+    if ('speechSynthesis' in window && aktif) {
+      window.speechSynthesis.cancel();
+      var utt = new SpeechSynthesisUtterance(aktif.innerText.substring(0, 600));
+      utt.lang = 'ms-MY'; utt.rate = 0.9;
+      window.speechSynthesis.speak(utt);
+    }
+  }
+
+  function okuHentiSuara() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  // ══ TRACKER IBADAH ══
+  function updateTracker() {
+    var solats = ['subuh','zohor','asar','maghrib','isyak'];
+    var count = 0;
+    solats.forEach(function(s) {
+      var cb = document.getElementById('solat-' + s);
+      var lbl = document.getElementById('lbl-' + s);
+      if (cb && cb.checked) {
+        count++;
+        if (lbl) { lbl.textContent = '✓ Selesai'; lbl.style.color = 'var(--green)'; lbl.style.fontWeight = '700'; }
+      } else {
+        if (lbl) { lbl.textContent = 'Belum'; lbl.style.color = 'var(--muted)'; lbl.style.fontWeight = 'normal'; }
+      }
+    });
+    var countEl = document.getElementById('tracker-count');
+    var barEl = document.getElementById('tracker-bar');
+    if (countEl) countEl.textContent = count + ' / 5';
+    if (barEl) barEl.style.width = (count * 20) + '%';
+    // Simpan dalam localStorage
+    var state = {};
+    solats.forEach(function(s){ var cb = document.getElementById('solat-'+s); if(cb) state[s] = cb.checked; });
+    localStorage.setItem('oku_solat_' + new Date().toDateString(), JSON.stringify(state));
+  }
+
+  // Muat balik tracker dari localStorage
+  function loadTracker() {
+    var saved = localStorage.getItem('oku_solat_' + new Date().toDateString());
+    if (!saved) return;
+    try {
+      var state = JSON.parse(saved);
+      Object.keys(state).forEach(function(s) {
+        var cb = document.getElementById('solat-' + s);
+        if (cb && state[s]) { cb.checked = true; }
+      });
+      updateTracker();
+    } catch(e) {}
+  }
+
+  // ══ BORANG ADUAN ══
+  function hantarAduan() {
+    var nama = document.getElementById('aduan-nama').value.trim();
+    var jenis = document.getElementById('aduan-jenis').value;
+    var kategori = document.getElementById('aduan-kategori').value;
+    var teks = document.getElementById('aduan-teks').value.trim();
+    var msg = document.getElementById('aduan-msg');
+    if (!jenis || !kategori || !teks) {
+      msg.style.color = '#c0392b';
+      msg.textContent = '⚠️ Sila lengkapkan jenis OKU, kategori dan penerangan aduan.';
+      return;
+    }
+    // Simpan dalam localStorage sebagai demo
+    var aduan = { nama: nama||'Tanpa Nama', jenis: jenis, kategori: kategori, teks: teks, tarikh: new Date().toLocaleDateString('ms-MY'), status: 'Baru' };
+    var senarai = JSON.parse(localStorage.getItem('oku_aduan') || '[]');
+    senarai.unshift(aduan);
+    localStorage.setItem('oku_aduan', JSON.stringify(senarai));
+    msg.style.color = 'var(--green)';
+    msg.textContent = '✅ Aduan berjaya dihantar! Pihak masjid akan menghubungi anda.';
+    document.getElementById('aduan-nama').value = '';
+    document.getElementById('aduan-jenis').value = '';
+    document.getElementById('aduan-kategori').value = '';
+    document.getElementById('aduan-teks').value = '';
+    setTimeout(function(){ msg.textContent = ''; }, 4000);
+  }
+
+  // ══ BORANG JEMPUTAN ══
+  function hantarJemput() {
+    var nama = document.getElementById('oku-jemput-nama').value.trim();
+    var tel = document.getElementById('oku-jemput-tel').value.trim();
+    var alamat = document.getElementById('oku-jemput-alamat').value.trim();
+    if (!nama || !tel) { alert('⚠️ Sila isi nama dan nombor telefon.'); return; }
+    alert('✅ Permintaan jemputan berjaya dihantar!\n\nNama: ' + nama + '\nTelefon: ' + tel + '\nSukarelawan akan menghubungi anda tidak lama lagi. Terima kasih!');
+    document.getElementById('oku-jemput-nama').value = '';
+    document.getElementById('oku-jemput-tel').value = '';
+    document.getElementById('oku-jemput-alamat').value = '';
+  }
+
+  // ══ DAFTAR SUKARELAWAN ══
+  function daftarSukarelawan() {
+    var nama = document.getElementById('vol-nama2').value.trim();
+    var tel = document.getElementById('vol-tel2').value.trim();
+    var bidang = document.getElementById('vol-bidang2').value;
+    var msg = document.getElementById('vol-msg');
+    if (!nama || !tel) {
+      msg.style.color = '#c0392b';
+      msg.textContent = '⚠️ Sila isi nama dan nombor telefon.';
+      return;
+    }
+    msg.style.color = 'var(--green)';
+    msg.textContent = '✅ Pendaftaran berjaya! Pihak masjid akan menghubungi anda. Jazakallah khair!';
+    document.getElementById('vol-nama2').value = '';
+    document.getElementById('vol-tel2').value = '';
+    setTimeout(function(){ msg.textContent = ''; }, 5000);
+  }
+
+  // ══ TARIKH HARI INI ══
+  window.addEventListener('load', function(){
+    var el = document.getElementById('oku-tarikh-hari');
+    if (el) {
+      var hari = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+      var bulan = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogs','Sep','Okt','Nov','Dis'];
+      var d = new Date();
+      el.textContent = hari[d.getDay()] + ', ' + d.getDate() + ' ' + bulan[d.getMonth()] + ' ' + d.getFullYear();
+    }
+    loadTracker();
   });
 </script>
 
